@@ -1,3 +1,103 @@
+# Document 1: Project Introduction
+
+> **Project / Repository Identity:** DimenX
+>
+> **Technical Platform Name:** NeuralScene
+>
+> **Document Status:** Working Draft — Sections 1.1–1.4 prepared by Member 1 for team review; Sections 1.5–1.8 drafted by Member 2; Sections 1.9–1.12 pending from Member 3. All capabilities described below are **proposed** concepts; application development, system architecture, and technology selection have not been finalized.
+
+---
+
+## 1.1 Project Title
+
+**Project / Repository Identity:** DimenX
+
+**Technical Product Name:** NeuralScene
+
+**Full Technical Project Title:** **NeuralScene: AI-Powered 3D Reconstruction & Scene Intelligence Platform**
+
+**Initial Platform Direction:** Web Application
+
+---
+
+## 1.2 Project Abstract
+
+**NeuralScene** (*AI-Powered 3D Reconstruction & Scene Intelligence Platform*), developed under the **DimenX** project, is a proposed web-based software platform designed to transform ordinary photographs and videos of real-world environments into interactive digital 3D scene representations. Using standard consumer imagery as input, the proposed system aims to guide users through media intake, preprocessing, camera pose estimation, 3D reconstruction, scene optimization, and storage so that reconstructed environments can be explored directly through an interactive web viewer.
+
+In addition to visual 3D rendering, NeuralScene proposes integrating artificial intelligence capabilities for scene intelligence—including automated scene understanding, natural-language querying of reconstructed environments, approximate spatial measurements, reconstruction quality and coverage analysis, and smart recapture guidance. Because ordinary monocular photographs lack absolute depth measurements, image-based reconstruction recovers relative 3D structure without intrinsic real-world scale; obtaining approximate metric measurements therefore remains a proposed capability that would depend on additional scale information (such as a known reference dimension, calibration, sensor data, or dedicated scale-estimation methods) and requires future evaluation. Furthermore, while interactive 3D scenes produced by the platform may serve as a visual foundation for digital-twin-oriented workflows, a reconstructed 3D model by itself is a digital 3D representation rather than a continuously synchronized digital twin; real-time sensor synchronization and live operational monitoring are not confirmed capabilities. At the current planning and documentation stage, all platform components, AI capabilities, and implementation approaches remain proposed concepts pending feasibility research, requirements definition, and team approval.
+
+---
+
+## 1.3 Introduction
+
+Standard photographs and videos capture a physical space as two-dimensional (2D) projections. Although 2D imagery records visual appearance from fixed camera viewpoints, it cannot represent full spatial depth or allow a viewer to move freely through the space or inspect geometry from arbitrary angles. **3D reconstruction** addresses this by analyzing multiple overlapping 2D views of a scene to recover three-dimensional structure, relative camera positions, and visual appearance (Szeliski, 2022). The output of this process is a **digital 3D representation**—a virtual geometric or radiance-based model of the captured environment that can be stored, rendered, and inspected on screen.
+
+It is important to distinguish a **digital 3D representation** from a **digital twin**. While a reconstructed 3D scene captures the visual and spatial state of an environment from recorded imagery, a digital twin typically refers to a virtual representation coupled with ongoing connections to its physical counterpart—such as periodic or real-time data synchronization, sensor feeds, or operational monitoring (Grieves & Vickers, 2017; International Organization for Standardization [ISO], 2021). NeuralScene focuses on generating **interactive digital 3D scene representations** from ordinary photos and videos; these representations may support inspection and digital-twin-inspired use cases, without implying continuous physical-to-virtual synchronization.
+
+**Interactive 3D visualization** allows users to orbit, pan, zoom, and inspect a reconstructed scene inside a web browser. When paired with **AI-based scene understanding** and **natural-language interaction**, a reconstructed space becomes more than a static visual model: users could ask plain-language questions about what objects or structural elements are present, review reconstruction quality and coverage, request approximate measurements (subject to scale estimation), or receive smart recapture guidance when visual coverage is incomplete.
+
+**NeuralScene** is proposed within the **DimenX** project as an integrated web application connecting these capabilities. At a high level, the proposed conceptual workflow comprises eight stages:
+
+```mermaid
+flowchart LR
+    A["Photos / Videos"] --> B["Preprocessing"]
+    B --> C["Camera Pose Estimation"]
+    C --> D["3D Reconstruction"]
+    D --> E["Optimization"]
+    E --> F["Scene Storage"]
+    F --> G["Interactive Web Viewer"]
+    G --> H["Scene Intelligence"]
+```
+
+In this proposed workflow, uploaded photographs or videos undergo **preprocessing** (such as frame extraction from video and filtering of blurry inputs), followed by **camera pose estimation** to determine where each view was captured in space. **3D reconstruction** then builds an initial 3D scene model, **optimization** prepares it for efficient delivery, **scene storage** retains the resulting scene and associated metadata, an **interactive web viewer** renders the 3D scene in a browser, and **scene intelligence** provides AI-assisted analysis and querying. Detailed problem analysis, project objectives, scope boundaries, and candidate technical options are presented by Member 2 in Sections 1.5–1.8.
+
+---
+
+## 1.4 Background and Motivation
+
+### Technological Background of Image-Based 3D Reconstruction
+
+Recovering three-dimensional structure from overlapping 2D photographs is a well-established research area in computer vision. Classical photogrammetric and geometric pipelines commonly combine **Structure-from-Motion (SfM)**—which detects and matches visual features across images to estimate camera poses and a sparse 3D point cloud (Schönberger & Frahm, 2016)—with **Multi-View Stereo (MVS)** to compute denser depth and surface geometry from posed views (Schönberger et al., 2016).
+
+Recent advances in neural and radiance-field rendering have expanded how 3D scenes can be represented from 2D imagery. **Neural Radiance Fields (NeRF)** demonstrated that a continuous volumetric scene representation can be optimized from posed photographs to synthesize novel viewpoints (Mildenhall et al., 2020). Subsequently, **3D Gaussian Splatting (3DGS)** introduced an explicit scene representation using anisotropic 3D Gaussians initialized from SfM point clouds and rendered through visibility-aware rasterization, achieving real-time novel-view rendering in published benchmarks while maintaining competitive visual quality (Kerbl et al., 2023). Together, SfM, MVS, NeRF, and 3DGS demonstrate that digital 3D representations can be constructed from ordinary cameras without specialized depth hardware.
+
+At the same time, image-based reconstruction carries inherent geometric and practical constraints. First, because uncalibrated monocular photographs do not record absolute physical distance between camera positions, SfM recovers 3D structure only up to an unknown uniform scale factor (Szeliski, 2022; Schönberger & Frahm, 2016). Recovering approximate real-world dimensions therefore requires additional scale cues—such as a known reference dimension, a known metric camera baseline or other metric calibration constraint, auxiliary sensor data, or another scale-estimation method—meaning NeuralScene's proposed measurement capability requires careful feasibility evaluation rather than being assumed automatically accurate. Second, reconstruction fidelity depends directly on input-image quality and capture conditions, including sufficient viewpoint overlap, image sharpness, consistent lighting, visible surface texture for feature matching, adequate camera coverage across the scene, and scene stability without disruptive moving objects.
+
+### Relevance of 3D Visualization, Digital Twins, and AI Scene Understanding
+
+Demand for digital representations of physical spaces spans domains such as architectural documentation, interior planning, education, property inspection, and virtual collaboration. Digital twin literature highlights that virtual models provide greater practical utility when they support structured analysis and decision-making rather than passive viewing alone (Grieves & Vickers, 2017); for example, manufacturing standards such as **ISO 23247-1**—a manufacturing-specific digital twin framework—formalize how virtual representations connect to physical elements for monitoring and analytical workflows (ISO, 2021).
+
+In parallel, multimodal vision-language models such as **CLIP** (Radford et al., 2021) have demonstrated open-vocabulary 2D visual recognition by aligning image and text embeddings. Building on this foundation, recent 3D scene-understanding studies such as **Language Embedded Radiance Fields (LERF)** (Kerr et al., 2023) and **LangSplat** (Qin et al., 2024) show how vision-language embeddings can be embedded into 3D radiance-field and Gaussian representations to support open-vocabulary 3D semantic querying and object localization. Exploring how such scene-understanding techniques can complement 3D reconstruction motivates a shift from passive 3D viewing toward searchable, analyzable digital 3D environments.
+
+### Motivation for the Proposed Web Platform
+
+In practice, working with image-based 3D reconstruction often involves multiple technical stages—such as frame preparation, camera pose estimation, model generation, and scene viewing—that can require specialized configuration or technical familiarity for non-specialist users (a challenge analyzed further in Section 1.5 and evaluated against existing tools in Document 2). NeuralScene is motivated by the practical goal of making 3D reconstruction and spatial analysis more approachable by unifying capture submission, interactive visualization, and scene intelligence in one guided web experience.
+
+Delivering the interactive viewer through a **web application** is worth exploring because browser-based 3D graphics APIs—such as **WebGL** (Khronos Group, n.d.) and emerging **WebGPU** specifications (World Wide Web Consortium [W3C], n.d.)—can reduce the need for users to install dedicated desktop 3D applications. At the same time, actual rendering speed, visual quality, and feature availability in a browser depend heavily on the user's browser engine, device type, graphics hardware, and eventual implementation; WebGL and WebGPU support cannot be assumed to be uniform across all devices.
+
+Similarly, because 3D reconstruction and AI inference can be computationally demanding, architectural options such as server-side processing, asynchronous job execution, and persistent scene storage represent **possible approaches** that warrant evaluation alongside client-side constraints. No system architecture or technology stack has been finalized; comparative technical evaluation and architectural selection are deferred to Document 2 (*Research & Feasibility Study*) and Document 4 (*System Design & Architecture*).
+
+---
+
+## Provisional References (Sections 1.1–1.4)
+
+> **Consolidation Note:** These references support Sections 1.1–1.4 provisionally. Once Sections 1.1–1.12 from all three team members are integrated into `docs/01-project-introduction.md`, all references should be consolidated into one shared References section at the end of Document 1 (with no duplicate reference lists).
+
+- Grieves, M., & Vickers, J. (2017). Digital Twin: Mitigating Unpredictable, Undesirable Emergent Behavior in Complex Systems. In *Transdisciplinary Perspectives on Complex Systems* (pp. 85–113). Springer. https://doi.org/10.1007/978-3-319-38756-7_4
+- International Organization for Standardization (ISO). (2021). *ISO 23247-1:2021 — Automation systems and integration — Digital twin framework for manufacturing — Part 1: Overview and general principles*. https://www.iso.org/standard/75066.html
+- Kerbl, B., Kopanas, G., Leimkühler, T., & Drettakis, G. (2023). 3D Gaussian Splatting for Real-Time Radiance Field Rendering. *ACM Transactions on Graphics* (SIGGRAPH 2023). https://arxiv.org/abs/2308.04079
+- Kerr, J., Kim, C. M., Goldberg, K., Kanazawa, A., & Tancik, M. (2023). LERF: Language Embedded Radiance Fields. *Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV 2023)*. https://arxiv.org/abs/2303.09553
+- Khronos Group. (n.d.). *WebGL Overview*. https://www.khronos.org/webgl/
+- Mildenhall, B., Srinivasan, P. P., Tancik, M., Barron, J. T., Ramamoorthi, R., & Ng, R. (2020). NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis. *European Conference on Computer Vision (ECCV 2020)*. https://arxiv.org/abs/2003.08934
+- Qin, M., Li, W., Zhou, J., Wang, H., & Pfister, H. (2024). LangSplat: 3D Language Gaussian Splatting. *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2024)*. https://arxiv.org/abs/2312.16084
+- Radford, A., Kim, J. W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., Sastry, G., Askell, A., Mishkin, P., Clark, J., Krueger, G., & Sutskever, I. (2021). Learning Transferable Visual Models From Natural Language Supervision. https://arxiv.org/abs/2103.00020
+- Schönberger, J. L., & Frahm, J.-M. (2016). Structure-from-Motion Revisited. *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR 2016)*. https://openaccess.thecvf.com/content_cvpr_2016/html/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.html
+- Schönberger, J. L., Zheng, E., Pollefeys, M., & Frahm, J.-M. (2016). Pixelwise View Selection for Unstructured Multi-View Stereo. *European Conference on Computer Vision (ECCV 2016)*. https://demuc.de/papers/schoenberger2016mvs.pdf
+- Szeliski, R. (2022). *Computer Vision: Algorithms and Applications* (2nd ed.). Springer. https://szeliski.org/Book/
+- World Wide Web Consortium (W3C). (n.d.). *WebGPU Specification*. https://www.w3.org/TR/webgpu/
+
+---
+
 ## 1.5 Problem Statement
 
 Photographs and videos record a real-world space as flat images. A single image cannot show the depth, dimensions, or layout of the space, and a collection of images does not let a viewer move through it. Computer vision research has produced methods that recover 3D structure from overlapping images, and some already exist as software. In practice, using them raises four problems that NeuralScene addresses.
