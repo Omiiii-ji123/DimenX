@@ -232,3 +232,78 @@ All entries in the third column are **candidates**. Technology selection is the 
 ### 1.8.3 Solution Boundaries
 
 This section describes *what* NeuralScene will do, not *how* it is built. The technology comparison belongs in Document 2 (Research & Feasibility Study) and the detailed architecture in Document 4 (System Design & Architecture).
+
+### 1.9 Target Users and User Personas
+NeuralScene target users fall into four primary groups:
+
+Architecture, Engineering, and Construction (AEC) Students and Practitioners: Need fast visual site documentation, spatial layout checks, and approximate distance measurements without expensive LiDAR hardware or complex photogrammetry suites.
+Interior Designers and Space Planners: Capture rooms using standard smartphones to visualize furniture layout, verify spatial flow, and share interactive browser walkthroughs with clients.
+Property Inspectors, Real Estate Professionals, and Facility Managers: Document property condition, room coverage, and structural features remotely via browser-based 3D inspection and natural-language querying.
+Educators, Researchers, and Everyday Creators: Convert physical labs, heritage artifacts, or study spaces into interactive, searchable 3D scenes for virtual demonstration and learning.
+
+User Persona 1: Rohan (Civil / Architecture Student)
+Profile: Final-year student, limited budget, owns mid-range laptop and smartphone, no deep computer vision or CUDA experience.
+Goal: Capture studio models or site layouts with phone camera and inspect geometry in browser.
+Pain Point: Desktop tools like COLMAP require manual parameter tuning, local GPU setup, and multi-step export pipelines.
+NeuralScene Value: Single guided upload, automatic cloud/server reconstruction, browser viewer, and approximate scale measurement.
+
+User Persona 2: Priya (Interior Designer / Property Consultant)
+Profile: Independent consultant managing multiple residential sites, uses standard web browser on laptop/tablet.
+Goal: Create shareable 3D room walkthroughs and quickly check room elements ("Where are electrical outlets?", "What is approximate wall width?").
+Pain Point: Discovers blurry frames or missing corners only after leaving client site; static 2D photos fail to convey spatial depth.
+NeuralScene Value: Coverage quality report, smart recapture guidance, and natural-language scene querying.
+
+User Persona 3: Vikram (Campus Lab Coordinator / Educator)
+Profile: Manages university lab equipment and virtual demonstrations for students.
+Goal: Archive lab setups as interactive 3D scenes so remote students can orbit, zoom, and query equipment locations.
+Pain Point: Building custom WebGL viewers from scratch requires specialized 3D graphics engineering.
+NeuralScene Value: Persistent scene storage, job status tracking, and zero-install WebGL/WebGPU browser viewing.
+
+### 1.10 Key Value Proposition and Differentiators
+NeuralScene bridges the gap between complex computer vision reconstruction pipelines and passive 3D model viewers:
+
+End-to-End Guided Workflow: Unifies upload, frame filtering, pose estimation, 3D reconstruction, optimization, and browser rendering into one cohesive web pipeline, removing manual CLI/desktop tool switching.
+From Passive Geometry to Queryable Scene Intelligence: Combines 3D visual reconstruction with open-vocabulary semantic understanding, enabling users to ask plain-language questions, locate objects, and extract approximate measurements rather than merely orbiting static meshes.
+Proactive Quality and Coverage Feedback: Evaluates reconstruction completeness and highlights blind spots or motion blur, helping non-specialist users fix capture gaps before losing site access.
+Zero-Install Web Accessibility: Delivers interactive 3D exploration directly in standard web browsers via WebGL/WebGPU, avoiding heavy client software installations.
+Transparent Asynchronous Execution: Provides persistent scene storage and real-time job tracking so long-running GPU reconstruction tasks remain manageable and reproducible.
+
+### 1.11 Proposed System Workflow and User Journey
+High-level user interaction follows six sequential steps across the proposed eight-stage technical pipeline:
+
+Media Capture & Upload: User captures overlapping photos or video of target environment using standard camera and uploads files through NeuralScene web interface.
+Validation & Preprocessing: System checks file formats, extracts video keyframes, filters blurry/corrupted frames, and notifies user if baseline input requirements fail.
+Asynchronous Reconstruction Job: User monitors progress via job tracker while backend pipeline runs camera pose estimation, 3D scene reconstruction, and web-ready scene optimization.
+Quality & Coverage Review: Upon completion, system generates coverage and quality diagnostics, offering recapture guidance if visual blind spots degrade model fidelity.
+Interactive 3D Exploration: User opens stored scene in browser viewer to orbit, pan, zoom, and inspect spatial structure from arbitrary viewpoints.
+AI Scene Intelligence & Measurement: User queries scene in natural language, inspects recognized objects/structural elements, and takes approximate 3D measurements (subject to scale calibration).
+
+
+### 1.12 Document Summary and Transition to Next Phase
+Document 1 establishes the conceptual foundation for NeuralScene (DimenX)—defining project identity, background in image-based 3D reconstruction and vision-language scene intelligence, four core user pain points, prioritized objectives (O1–O10), proposed MVP boundaries, target user personas, and end-to-end conceptual workflow.
+
+All architectural components, AI models, reconstruction algorithms, and hardware targets remain provisional concepts pending empirical evaluation. Immediate next steps in the documentation lifecycle:
+
+Consolidate Document 1: Merge Sections 1.1–1.12 into docs/01-project-introduction.md, unify references into a single alphabetical list, and conduct three-member cross-review.
+Update Tracking Registers: Record Member 3 completion and cross-review status in DimenX_Team_Task_Tracker.docx, DimenX_Master_Documentation_Index.docx, and DimenX_Current_Project_State.docx.
+Initiate Document 2 (02-research-and-feasibility.md): Benchmark existing reconstruction tools/APIs, evaluate hardware/GPU constraints, finalize scale-estimation feasibility, and lock approved MVP scope.
+
+### Consolidated References
+Grieves, M., & Vickers, J. (2017). Digital Twin: Mitigating Unpredictable, Undesirable Emergent Behavior in Complex Systems. In Transdisciplinary Perspectives on Complex Systems (pp. 85–113). Springer. https://doi.org/10.1007/978-3-319-38756-7_4
+International Organization for Standardization (ISO). (2021). ISO 23247-1:2021 — Automation systems and integration — Digital twin framework for manufacturing — Part 1: Overview and general principles. https://www.iso.org/standard/75066.html
+Kerbl, B., Kopanas, G., Leimkühler, T., & Drettakis, G. (2023). 3D Gaussian Splatting for Real-Time Radiance Field Rendering. ACM Transactions on Graphics (SIGGRAPH 2023). https://arxiv.org/abs/2308.04079
+Kerr, J., Kim, C. M., Goldberg, K., Kanazawa, A., & Tancik, M. (2023). LERF: Language Embedded Radiance Fields. Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV 2023). https://arxiv.org/abs/2303.09553
+Khronos Group. (n.d.). WebGL Overview. https://www.khronos.org/webgl/
+Mildenhall, B., Srinivasan, P. P., Tancik, M., Barron, J. T., Ramamoorthi, R., & Ng, R. (2020). NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis. European Conference on Computer Vision (ECCV 2020). https://arxiv.org/abs/2003.08934
+Qin, M., Li, W., Zhou, J., Wang, H., & Pfister, H. (2024). LangSplat: 3D Language Gaussian Splatting. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2024). https://arxiv.org/abs/2312.16084
+Radford, A., Kim, J. W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., Sastry, G., Askell, A., Mishkin, P., Clark, J., Krueger, G., & Sutskever, I. (2021). Learning Transferable Visual Models From Natural Language Supervision. https://arxiv.org/abs/2103.00020
+Schönberger, J. L., & Frahm, J.-M. (2016). Structure-from-Motion Revisited. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR 2016). https://openaccess.thecvf.com/content_cvpr_2016/html/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.html
+Schönberger, J. L., Zheng, E., Pollefeys, M., & Frahm, J.-M. (2016). Pixelwise View Selection for Unstructured Multi-View Stereo. European Conference on Computer Vision (ECCV 2016). https://demuc.de/papers/schoenberger2016mvs.pdf
+Szeliski, R. (2022). Computer Vision: Algorithms and Applications (2nd ed.). Springer. https://szeliski.org/Book/
+World Wide Web Consortium (W3C). (n.d.). WebGPU Specification. https://www.w3.org/TR/webgpu/
+
+### Appendix: Required Team Tracking Updates
+Master Documentation Index (01-project-introduction.md): Update status from Not Started to Draft Completed (Sections 1.1–1.12 merged; pending team cross-review).
+Team Task Tracker: Record Member 3 completion for Sections 1.9–1.12 and assign Member 1 & Member 2 as cross-reviewers.
+Current Project State: Update Section 7 (Documentation Progress) for Document 1 to Draft Completed and move Document 2 (02-research-and-feasibility.md) into Section 8.2 (Currently In Progress).
+
